@@ -1,0 +1,26 @@
+menu "EMG Power Management"
+
+    choice EMG_PM_MODE
+        prompt "CPU power mode"
+        depends on PM_ENABLE
+        default EMG_PM_AUTO
+        help
+            Select automatic DFS or a fixed frequency for controlled comparisons.
+            Sampling, DSP, classification, and EMG task scheduling are unchanged.
+            All modes disable automatic light sleep.
+
+        config EMG_PM_AUTO
+            bool "Automatic DFS (80-160 MHz)"
+            help
+                Let ESP-IDF/FreeRTOS manage CPU frequency within 80-160 MHz.
+                Actual frequency depends on all active tasks and driver locks.
+
+        config EMG_PM_FIXED_160
+            bool "Fixed 160 MHz (comparison)"
+
+        config EMG_PM_FIXED_80
+            bool "Fixed 80 MHz (comparison)"
+
+    endchoice
+
+endmenu
